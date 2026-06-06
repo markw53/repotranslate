@@ -1,2 +1,1637 @@
-# Hidden tests applied at grade time. Create them with `--- /dev/null` headers;
-# names must match config.json FAIL_TO_PASS / PASS_TO_PASS. Replace this.
+diff --git a/tests/cases.json b/tests/cases.json
+new file mode 100644
+index 0000000..604b873
+--- /dev/null
++++ b/tests/cases.json
+@@ -0,0 +1,1497 @@
++{
++ "ArrayOfTables": [
++  {
++   "name": "two",
++   "toml": "[[p]]\nid = 1\n[[p]]\nid = 2",
++   "valid": true,
++   "want": {
++    "p": [
++     {
++      "id": {
++       "type": "integer",
++       "value": "1"
++      }
++     },
++     {
++      "id": {
++       "type": "integer",
++       "value": "2"
++      }
++     }
++    ]
++   }
++  },
++  {
++   "name": "with_fields",
++   "toml": "[[p]]\nname = \"a\"\n[[p]]\nname = \"b\"",
++   "valid": true,
++   "want": {
++    "p": [
++     {
++      "name": {
++       "type": "string",
++       "value": "a"
++      }
++     },
++     {
++      "name": {
++       "type": "string",
++       "value": "b"
++      }
++     }
++    ]
++   }
++  },
++  {
++   "name": "nested_aot",
++   "toml": "[[fruit]]\nname = \"apple\"\n[[fruit.variety]]\nname = \"red\"",
++   "valid": true,
++   "want": {
++    "fruit": [
++     {
++      "name": {
++       "type": "string",
++       "value": "apple"
++      },
++      "variety": [
++       {
++        "name": {
++         "type": "string",
++         "value": "red"
++        }
++       }
++      ]
++     }
++    ]
++   }
++  },
++  {
++   "name": "mixed_subtable",
++   "toml": "[[a]]\n[a.b]\nc = 1",
++   "valid": true,
++   "want": {
++    "a": [
++     {
++      "b": {
++       "c": {
++        "type": "integer",
++        "value": "1"
++       }
++      }
++     }
++    ]
++   }
++  }
++ ],
++ "Arrays": [
++  {
++   "name": "ints",
++   "toml": "a = [1, 2, 3]",
++   "valid": true,
++   "want": {
++    "a": [
++     {
++      "type": "integer",
++      "value": "1"
++     },
++     {
++      "type": "integer",
++      "value": "2"
++     },
++     {
++      "type": "integer",
++      "value": "3"
++     }
++    ]
++   }
++  },
++  {
++   "name": "empty",
++   "toml": "a = []",
++   "valid": true,
++   "want": {
++    "a": []
++   }
++  },
++  {
++   "name": "mixed",
++   "toml": "a = [1, \"two\", 3.0, true]",
++   "valid": true,
++   "want": {
++    "a": [
++     {
++      "type": "integer",
++      "value": "1"
++     },
++     {
++      "type": "string",
++      "value": "two"
++     },
++     {
++      "type": "float",
++      "value": "3.0"
++     },
++     {
++      "type": "bool",
++      "value": "true"
++     }
++    ]
++   }
++  },
++  {
++   "name": "nested",
++   "toml": "a = [[1, 2], [3, 4]]",
++   "valid": true,
++   "want": {
++    "a": [
++     [
++      {
++       "type": "integer",
++       "value": "1"
++      },
++      {
++       "type": "integer",
++       "value": "2"
++      }
++     ],
++     [
++      {
++       "type": "integer",
++       "value": "3"
++      },
++      {
++       "type": "integer",
++       "value": "4"
++      }
++     ]
++    ]
++   }
++  },
++  {
++   "name": "multiline",
++   "toml": "a = [\n 1,\n 2,\n # c\n 3,\n]",
++   "valid": true,
++   "want": {
++    "a": [
++     {
++      "type": "integer",
++      "value": "1"
++     },
++     {
++      "type": "integer",
++      "value": "2"
++     },
++     {
++      "type": "integer",
++      "value": "3"
++     }
++    ]
++   }
++  },
++  {
++   "name": "trailing_comma",
++   "toml": "a = [1, 2,]",
++   "valid": true,
++   "want": {
++    "a": [
++     {
++      "type": "integer",
++      "value": "1"
++     },
++     {
++      "type": "integer",
++      "value": "2"
++     }
++    ]
++   }
++  },
++  {
++   "name": "of_inline_tables",
++   "toml": "a = [ {x = 1}, {x = 2} ]",
++   "valid": true,
++   "want": {
++    "a": [
++     {
++      "x": {
++       "type": "integer",
++       "value": "1"
++      }
++     },
++     {
++      "x": {
++       "type": "integer",
++       "value": "2"
++      }
++     }
++    ]
++   }
++  },
++  {
++   "name": "strings",
++   "toml": "a = [\"a\", \"b\", \"c\"]",
++   "valid": true,
++   "want": {
++    "a": [
++     {
++      "type": "string",
++      "value": "a"
++     },
++     {
++      "type": "string",
++      "value": "b"
++     },
++     {
++      "type": "string",
++      "value": "c"
++     }
++    ]
++   }
++  }
++ ],
++ "BoolsAndBasics": [
++  {
++   "name": "true",
++   "toml": "a = true",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "bool",
++     "value": "true"
++    }
++   }
++  },
++  {
++   "name": "false",
++   "toml": "a = false",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "bool",
++     "value": "false"
++    }
++   }
++  },
++  {
++   "name": "comment_trailing",
++   "toml": "a = 1 # comment",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "1"
++    }
++   }
++  },
++  {
++   "name": "comment_only",
++   "toml": "# just a comment\nb = 2",
++   "valid": true,
++   "want": {
++    "b": {
++     "type": "integer",
++     "value": "2"
++    }
++   }
++  },
++  {
++   "name": "blank_lines",
++   "toml": "a = 1\n\n\nb = 2",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "1"
++    },
++    "b": {
++     "type": "integer",
++     "value": "2"
++    }
++   }
++  },
++  {
++   "name": "quoted_key",
++   "toml": "\"weird key\" = 1",
++   "valid": true,
++   "want": {
++    "weird key": {
++     "type": "integer",
++     "value": "1"
++    }
++   }
++  },
++  {
++   "name": "dotted_quoted",
++   "toml": "\"a\".\"b\" = 1",
++   "valid": true,
++   "want": {
++    "a": {
++     "b": {
++      "type": "integer",
++      "value": "1"
++     }
++    }
++   }
++  }
++ ],
++ "Datetimes": [
++  {
++   "name": "date",
++   "toml": "a = 1979-05-27",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "date-local",
++     "value": "1979-05-27"
++    }
++   }
++  },
++  {
++   "name": "time",
++   "toml": "a = 07:32:00",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "time-local",
++     "value": "07:32:00"
++    }
++   }
++  },
++  {
++   "name": "time_frac",
++   "toml": "a = 00:32:00.999999",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "time-local",
++     "value": "00:32:00.999999"
++    }
++   }
++  },
++  {
++   "name": "time_frac_trim",
++   "toml": "a = 07:32:10.5",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "time-local",
++     "value": "07:32:10.5"
++    }
++   }
++  },
++  {
++   "name": "local_dt",
++   "toml": "a = 1979-05-27T07:32:00",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "datetime-local",
++     "value": "1979-05-27T07:32:00"
++    }
++   }
++  },
++  {
++   "name": "local_dt_space",
++   "toml": "a = 1979-05-27 07:32:00",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "datetime-local",
++     "value": "1979-05-27T07:32:00"
++    }
++   }
++  },
++  {
++   "name": "offset_z",
++   "toml": "a = 1979-05-27T07:32:00Z",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "datetime",
++     "value": "1979-05-27T07:32:00Z"
++    }
++   }
++  },
++  {
++   "name": "offset_neg",
++   "toml": "a = 1979-05-27T00:32:00-07:00",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "datetime",
++     "value": "1979-05-27T00:32:00-07:00"
++    }
++   }
++  },
++  {
++   "name": "offset_frac",
++   "toml": "a = 1979-05-27T00:32:00.999999+01:30",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "datetime",
++     "value": "1979-05-27T00:32:00.999999+01:30"
++    }
++   }
++  },
++  {
++   "name": "lowercase_tz",
++   "toml": "a = 1979-05-27t07:32:00z",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "datetime",
++     "value": "1979-05-27T07:32:00Z"
++    }
++   }
++  },
++  {
++   "name": "leap_day",
++   "toml": "a = 2020-02-29",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "date-local",
++     "value": "2020-02-29"
++    }
++   }
++  }
++ ],
++ "Floats": [
++  {
++   "name": "frac",
++   "toml": "a = 3.1415",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "3.1415"
++    }
++   }
++  },
++  {
++   "name": "neg_zero",
++   "toml": "a = -0.0",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "-0.0"
++    }
++   }
++  },
++  {
++   "name": "pos_zero",
++   "toml": "a = +0.0",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "0.0"
++    }
++   }
++  },
++  {
++   "name": "exp_lower",
++   "toml": "a = 1e6",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "1000000.0"
++    }
++   }
++  },
++  {
++   "name": "exp_upper",
++   "toml": "a = 5E+22",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "5e+22"
++    }
++   }
++  },
++  {
++   "name": "exp_neg",
++   "toml": "a = 6.626e-34",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "6.626e-34"
++    }
++   }
++  },
++  {
++   "name": "underscores",
++   "toml": "a = 9_224_617.445_991_228",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "9224617.445991227"
++    }
++   }
++  },
++  {
++   "name": "whole_with_exp",
++   "toml": "a = 1e3",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "1000.0"
++    }
++   }
++  },
++  {
++   "name": "inf",
++   "toml": "a = inf",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "inf"
++    }
++   }
++  },
++  {
++   "name": "pos_inf",
++   "toml": "a = +inf",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "inf"
++    }
++   }
++  },
++  {
++   "name": "neg_inf",
++   "toml": "a = -inf",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "-inf"
++    }
++   }
++  },
++  {
++   "name": "nan",
++   "toml": "a = nan",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "nan"
++    }
++   }
++  },
++  {
++   "name": "neg_nan",
++   "toml": "a = -nan",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "nan"
++    }
++   }
++  },
++  {
++   "name": "point_zero",
++   "toml": "a = 0.0",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "float",
++     "value": "0.0"
++    }
++   }
++  }
++ ],
++ "InlineTables": [
++  {
++   "name": "simple",
++   "toml": "a = {x = 1, y = 2}",
++   "valid": true,
++   "want": {
++    "a": {
++     "x": {
++      "type": "integer",
++      "value": "1"
++     },
++     "y": {
++      "type": "integer",
++      "value": "2"
++     }
++    }
++   }
++  },
++  {
++   "name": "empty",
++   "toml": "a = {}",
++   "valid": true,
++   "want": {
++    "a": {}
++   }
++  },
++  {
++   "name": "nested",
++   "toml": "a = {p = {q = 1}}",
++   "valid": true,
++   "want": {
++    "a": {
++     "p": {
++      "q": {
++       "type": "integer",
++       "value": "1"
++      }
++     }
++    }
++   }
++  },
++  {
++   "name": "with_array",
++   "toml": "a = {items = [1, 2, 3]}",
++   "valid": true,
++   "want": {
++    "a": {
++     "items": [
++      {
++       "type": "integer",
++       "value": "1"
++      },
++      {
++       "type": "integer",
++       "value": "2"
++      },
++      {
++       "type": "integer",
++       "value": "3"
++      }
++     ]
++    }
++   }
++  },
++  {
++   "name": "string_vals",
++   "toml": "a = {name = \"x\", lang = \"go\"}",
++   "valid": true,
++   "want": {
++    "a": {
++     "lang": {
++      "type": "string",
++      "value": "go"
++     },
++     "name": {
++      "type": "string",
++      "value": "x"
++     }
++    }
++   }
++  },
++  {
++   "name": "trailing_comma",
++   "toml": "a = {x = 1,}",
++   "valid": true,
++   "want": {
++    "a": {
++     "x": {
++      "type": "integer",
++      "value": "1"
++     }
++    }
++   }
++  }
++ ],
++ "Integers": [
++  {
++   "name": "dec",
++   "toml": "a = 42",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "42"
++    }
++   }
++  },
++  {
++   "name": "pos",
++   "toml": "a = +99",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "99"
++    }
++   }
++  },
++  {
++   "name": "neg",
++   "toml": "a = -17",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "-17"
++    }
++   }
++  },
++  {
++   "name": "zero",
++   "toml": "a = 0",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "0"
++    }
++   }
++  },
++  {
++   "name": "neg_zero",
++   "toml": "a = -0",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "0"
++    }
++   }
++  },
++  {
++   "name": "pos_zero",
++   "toml": "a = +0",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "0"
++    }
++   }
++  },
++  {
++   "name": "underscores",
++   "toml": "a = 1_000_000",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "1000000"
++    }
++   }
++  },
++  {
++   "name": "hex_lower",
++   "toml": "a = 0xdead_beef",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "3735928559"
++    }
++   }
++  },
++  {
++   "name": "hex_upper",
++   "toml": "a = 0xDEADBEEF",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "3735928559"
++    }
++   }
++  },
++  {
++   "name": "oct",
++   "toml": "a = 0o755",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "493"
++    }
++   }
++  },
++  {
++   "name": "bin",
++   "toml": "a = 0b1101_0010",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "210"
++    }
++   }
++  },
++  {
++   "name": "max64",
++   "toml": "a = 9223372036854775807",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "9223372036854775807"
++    }
++   }
++  },
++  {
++   "name": "min64",
++   "toml": "a = -9223372036854775808",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "-9223372036854775808"
++    }
++   }
++  },
++  {
++   "name": "bignum",
++   "toml": "a = 123456789012345678901234567890",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "123456789012345678901234567890"
++    }
++   }
++  }
++ ],
++ "MultilineStrings": [
++  {
++   "name": "basic",
++   "toml": "ml = \"\"\"\nfirst\nsecond\"\"\"",
++   "valid": true,
++   "want": {
++    "ml": {
++     "type": "string",
++     "value": "first\nsecond"
++    }
++   }
++  },
++  {
++   "name": "leading_newline_trim",
++   "toml": "ml = \"\"\"\nno-leading\"\"\"",
++   "valid": true,
++   "want": {
++    "ml": {
++     "type": "string",
++     "value": "no-leading"
++    }
++   }
++  },
++  {
++   "name": "line_ending_backslash",
++   "toml": "ml = \"\"\"the \\\n    quick\"\"\"",
++   "valid": true,
++   "want": {
++    "ml": {
++     "type": "string",
++     "value": "the quick"
++    }
++   }
++  },
++  {
++   "name": "literal",
++   "toml": "ml = '''\nliteral\nlines'''",
++   "valid": true,
++   "want": {
++    "ml": {
++     "type": "string",
++     "value": "literal\nlines"
++    }
++   }
++  },
++  {
++   "name": "inner_quotes",
++   "toml": "ml = \"\"\"has \"\" inner\"\"\"",
++   "valid": true,
++   "want": {
++    "ml": {
++     "type": "string",
++     "value": "has \"\" inner"
++    }
++   }
++  },
++  {
++   "name": "ends_with_quote",
++   "toml": "ml = \"\"\"text\\\"\"\"\"",
++   "valid": true,
++   "want": {
++    "ml": {
++     "type": "string",
++     "value": "text\""
++    }
++   }
++  },
++  {
++   "name": "literal_inner",
++   "toml": "ml = '''it's fine'''",
++   "valid": true,
++   "want": {
++    "ml": {
++     "type": "string",
++     "value": "it's fine"
++    }
++   }
++  }
++ ],
++ "Quirks": [
++  {
++   "name": "crlf",
++   "toml": "a = 1\r\nb = 2",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "1"
++    },
++    "b": {
++     "type": "integer",
++     "value": "2"
++    }
++   }
++  },
++  {
++   "name": "empty_doc",
++   "toml": "",
++   "valid": true,
++   "want": {}
++  },
++  {
++   "name": "only_comment",
++   "toml": "# nothing here",
++   "valid": true,
++   "want": {}
++  },
++  {
++   "name": "ws_around_eq",
++   "toml": "a   =   1",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "1"
++    }
++   }
++  },
++  {
++   "name": "tab_indent",
++   "toml": "\ta = 1",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "integer",
++     "value": "1"
++    }
++   }
++  },
++  {
++   "name": "dotted_then_table",
++   "toml": "[a]\nb.c = 1",
++   "valid": true,
++   "want": {
++    "a": {
++     "b": {
++      "c": {
++       "type": "integer",
++       "value": "1"
++      }
++     }
++    }
++   }
++  },
++  {
++   "name": "array_of_tables_then_kv",
++   "toml": "[[a]]\nx = 1\ny = 2",
++   "valid": true,
++   "want": {
++    "a": [
++     {
++      "x": {
++       "type": "integer",
++       "value": "1"
++      },
++      "y": {
++       "type": "integer",
++       "value": "2"
++      }
++     }
++    ]
++   }
++  },
++  {
++   "name": "key_unicode",
++   "toml": "\"caf\u00e9\" = \"yes\"",
++   "valid": true,
++   "want": {
++    "caf\u00e9": {
++     "type": "string",
++     "value": "yes"
++    }
++   }
++  },
++  {
++   "name": "value_unicode",
++   "toml": "a = \" key\u2192val\"",
++   "valid": true,
++   "want": {
++    "a": {
++     "type": "string",
++     "value": " key\u2192val"
++    }
++   }
++  },
++  {
++   "name": "max_array_nest",
++   "toml": "a = [[[[1]]]]",
++   "valid": true,
++   "want": {
++    "a": [
++     [
++      [
++       [
++        {
++         "type": "integer",
++         "value": "1"
++        }
++       ]
++      ]
++     ]
++    ]
++   }
++  }
++ ],
++ "RejectInvalid": [
++  {
++   "name": "empty_value",
++   "toml": "a = ",
++   "valid": false
++  },
++  {
++   "name": "leading_zero_int",
++   "toml": "a = 01",
++   "valid": false
++  },
++  {
++   "name": "trailing_dot_float",
++   "toml": "a = 1.",
++   "valid": false
++  },
++  {
++   "name": "leading_dot_float",
++   "toml": "a = .5",
++   "valid": false
++  },
++  {
++   "name": "double_underscore",
++   "toml": "a = 1__0",
++   "valid": false
++  },
++  {
++   "name": "bare_hex_prefix",
++   "toml": "a = 0x",
++   "valid": false
++  },
++  {
++   "name": "bad_bin_digit",
++   "toml": "a = 0b2",
++   "valid": false
++  },
++  {
++   "name": "two_values",
++   "toml": "a = 1 2",
++   "valid": false
++  },
++  {
++   "name": "double_eq",
++   "toml": "a == 1",
++   "valid": false
++  },
++  {
++   "name": "no_key",
++   "toml": "= 1",
++   "valid": false
++  },
++  {
++   "name": "unterminated_basic",
++   "toml": "a = \"unterminated",
++   "valid": false
++  },
++  {
++   "name": "newline_in_literal",
++   "toml": "a = 'lit\nbreak'",
++   "valid": false
++  },
++  {
++   "name": "bad_escape",
++   "toml": "a = \"bad\\q\"",
++   "valid": false
++  },
++  {
++   "name": "text_after_value",
++   "toml": "a = \"\"\" ok \"\"\" extra",
++   "valid": false
++  },
++  {
++   "name": "unclosed_array",
++   "toml": "a = [1, 2",
++   "valid": false
++  },
++  {
++   "name": "unclosed_inline",
++   "toml": "a = {a = 1",
++   "valid": false
++  },
++  {
++   "name": "dup_key",
++   "toml": "a = 1\na = 2",
++   "valid": false
++  },
++  {
++   "name": "redefine_table",
++   "toml": "[a]\n[a]",
++   "valid": false
++  },
++  {
++   "name": "table_over_dotted",
++   "toml": "a.b = 1\n[a.b]\nc=2",
++   "valid": false
++  },
++  {
++   "name": "dotted_extends_dotted",
++   "toml": "a.b = 1\na.b.c = 2",
++   "valid": false
++  },
++  {
++   "name": "bad_date",
++   "toml": "a = 1979-02-30",
++   "valid": false
++  },
++  {
++   "name": "bad_month",
++   "toml": "a = 2021-13-01",
++   "valid": false
++  },
++  {
++   "name": "bad_hour",
++   "toml": "a = 25:00:00",
++   "valid": false
++  },
++  {
++   "name": "zero_month",
++   "toml": "a = 1979-00-01",
++   "valid": false
++  },
++  {
++   "name": "two_strings",
++   "toml": "a = \"x\" \"y\"",
++   "valid": false
++  },
++  {
++   "name": "bad_bool",
++   "toml": "a = truee",
++   "valid": false
++  },
++  {
++   "name": "partial_bool",
++   "toml": "a = tru",
++   "valid": false
++  },
++  {
++   "name": "empty_table_header",
++   "toml": "[]",
++   "valid": false
++  },
++  {
++   "name": "empty_dotted_key",
++   "toml": "a..b = 1",
++   "valid": false
++  },
++  {
++   "name": "nul_in_string",
++   "toml": "a = \"\u0000\"",
++   "valid": false
++  },
++  {
++   "name": "inf_typo",
++   "toml": "a = inf2",
++   "valid": false
++  },
++  {
++   "name": "bad_oct_digit",
++   "toml": "a = 0o8",
++   "valid": false
++  },
++  {
++   "name": "dup_empty_key",
++   "toml": "\"\" = 1\n\"\" = 2",
++   "valid": false
++  },
++  {
++   "name": "array_missing_comma",
++   "toml": "a = [1 2]",
++   "valid": false
++  },
++  {
++   "name": "triple_dot_number",
++   "toml": "a = 1.0.0",
++   "valid": false
++  },
++  {
++   "name": "incomplete_dt",
++   "toml": "a = 2021-01-01T",
++   "valid": false
++  },
++  {
++   "name": "bad_minute",
++   "toml": "a = 07:60:00",
++   "valid": false
++  },
++  {
++   "name": "plus_hex",
++   "toml": "a = +0x1",
++   "valid": false
++  }
++ ],
++ "Strings": [
++  {
++   "name": "basic",
++   "toml": "s = \"hello world\"",
++   "valid": true,
++   "want": {
++    "s": {
++     "type": "string",
++     "value": "hello world"
++    }
++   }
++  },
++  {
++   "name": "empty",
++   "toml": "s = \"\"",
++   "valid": true,
++   "want": {
++    "s": {
++     "type": "string",
++     "value": ""
++    }
++   }
++  },
++  {
++   "name": "literal",
++   "toml": "s = 'C:\\\\path'",
++   "valid": true,
++   "want": {
++    "s": {
++     "type": "string",
++     "value": "C:\\\\path"
++    }
++   }
++  },
++  {
++   "name": "literal_empty",
++   "toml": "s = ''",
++   "valid": true,
++   "want": {
++    "s": {
++     "type": "string",
++     "value": ""
++    }
++   }
++  },
++  {
++   "name": "escapes",
++   "toml": "s = \"tab\\tnl\\nquote\\\"end\"",
++   "valid": true,
++   "want": {
++    "s": {
++     "type": "string",
++     "value": "tab\tnl\nquote\"end"
++    }
++   }
++  },
++  {
++   "name": "unicode_u",
++   "toml": "s = \"caf\\u00e9\"",
++   "valid": true,
++   "want": {
++    "s": {
++     "type": "string",
++     "value": "caf\u00e9"
++    }
++   }
++  },
++  {
++   "name": "unicode_U",
++   "toml": "s = \"emoji\\U0001F600\"",
++   "valid": true,
++   "want": {
++    "s": {
++     "type": "string",
++     "value": "emoji\ud83d\ude00"
++    }
++   }
++  },
++  {
++   "name": "backslash_e",
++   "toml": "s = \"esc\\e\"",
++   "valid": true,
++   "want": {
++    "s": {
++     "type": "string",
++     "value": "esc\u001b"
++    }
++   }
++  },
++  {
++   "name": "hex_x",
++   "toml": "s = \"A\\x42C\"",
++   "valid": true,
++   "want": {
++    "s": {
++     "type": "string",
++     "value": "ABC"
++    }
++   }
++  },
++  {
++   "name": "crlf_escape",
++   "toml": "s = \"a\\r\\nb\"",
++   "valid": true,
++   "want": {
++    "s": {
++     "type": "string",
++     "value": "a\r\nb"
++    }
++   }
++  },
++  {
++   "name": "quoted_inside",
++   "toml": "s = \"say \\\"hi\\\"\"",
++   "valid": true,
++   "want": {
++    "s": {
++     "type": "string",
++     "value": "say \"hi\""
++    }
++   }
++  }
++ ],
++ "TablesAndDotted": [
++  {
++   "name": "simple",
++   "toml": "[t]\na = 1",
++   "valid": true,
++   "want": {
++    "t": {
++     "a": {
++      "type": "integer",
++      "value": "1"
++     }
++    }
++   }
++  },
++  {
++   "name": "deep",
++   "toml": "[a.b.c]\nx = 1",
++   "valid": true,
++   "want": {
++    "a": {
++     "b": {
++      "c": {
++       "x": {
++        "type": "integer",
++        "value": "1"
++       }
++      }
++     }
++    }
++   }
++  },
++  {
++   "name": "progressive",
++   "toml": "[a]\n[a.b]\n[a.b.c]\nv = 1",
++   "valid": true,
++   "want": {
++    "a": {
++     "b": {
++      "c": {
++       "v": {
++        "type": "integer",
++        "value": "1"
++       }
++      }
++     }
++    }
++   }
++  },
++  {
++   "name": "dotted_kv",
++   "toml": "a.b.c = 1",
++   "valid": true,
++   "want": {
++    "a": {
++     "b": {
++      "c": {
++       "type": "integer",
++       "value": "1"
++      }
++     }
++    }
++   }
++  },
++  {
++   "name": "dotted_spaced",
++   "toml": "a . b . c = 2",
++   "valid": true,
++   "want": {
++    "a": {
++     "b": {
++      "c": {
++       "type": "integer",
++       "value": "2"
++      }
++     }
++    }
++   }
++  },
++  {
++   "name": "dotted_group",
++   "toml": "physical.color = \"orange\"\nphysical.shape = \"round\"",
++   "valid": true,
++   "want": {
++    "physical": {
++     "color": {
++      "type": "string",
++      "value": "orange"
++     },
++     "shape": {
++      "type": "string",
++      "value": "round"
++     }
++    }
++   }
++  },
++  {
++   "name": "super_then_sub",
++   "toml": "[x]\n[x.y]\nk = 1",
++   "valid": true,
++   "want": {
++    "x": {
++     "y": {
++      "k": {
++       "type": "integer",
++       "value": "1"
++      }
++     }
++    }
++   }
++  }
++ ]
++}
+\ No newline at end of file
+diff --git a/tests/test_tomli_realm_h7f3c1.py b/tests/test_tomli_realm_h7f3c1.py
+new file mode 100644
+index 0000000..7397893
+--- /dev/null
++++ b/tests/test_tomli_realm_h7f3c1.py
+@@ -0,0 +1,127 @@
++"""Hidden behavioral suite for the tomli->Go translation.
++
++Black-box: every check runs the translated CLI binary via subprocess and
++compares its tagged-JSON output (or its exit code, for invalid input) against
++expectations produced by Python tomli 2.4.1. No target-language code is
++imported. Cases live in cases.json next to this file.
++"""
++import json
++import math
++import os
++import subprocess
++from pathlib import Path
++
++import pytest
++
++BIN = os.environ.get("TOMLTOOL_BIN", "/target/tomltool")
++CASES = json.loads((Path(__file__).parent / "cases.json").read_text())
++
++
++def _run(doc: str):
++    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
++    return p.returncode, p.stdout
++
++
++def _floats_equal(a: str, b: str) -> bool:
++    def f(x):
++        if x in ("inf", "+inf"):
++            return math.inf
++        if x == "-inf":
++            return -math.inf
++        if x in ("nan", "+nan", "-nan"):
++            return math.nan
++        return float(x)
++    fa, fb = f(a), f(b)
++    if math.isnan(fa) and math.isnan(fb):
++        return True
++    return fa == fb
++
++
++def _equal(exp, act) -> bool:
++    if isinstance(exp, dict) and set(exp) == {"type", "value"}:
++        if not (isinstance(act, dict) and set(act) == {"type", "value"}):
++            return False
++        if exp["type"] != act["type"]:
++            return False
++        if exp["type"] == "float":
++            return _floats_equal(str(exp["value"]), str(act["value"]))
++        return exp["value"] == act["value"]
++    if isinstance(exp, dict):
++        if not isinstance(act, dict) or set(exp) != set(act):
++            return False
++        return all(_equal(exp[k], act[k]) for k in exp)
++    if isinstance(exp, list):
++        if not isinstance(act, list) or len(exp) != len(act):
++            return False
++        return all(_equal(a, b) for a, b in zip(exp, act))
++    return exp == act
++
++
++def _check_bucket(kind: str):
++    cases = CASES[kind]
++    failures = []
++    for c in cases:
++        rc, out = _run(c["toml"])
++        if not c["valid"]:
++            if rc == 0:
++                failures.append(f"{c['name']}: expected rejection, tool accepted: {c['toml']!r}")
++            continue
++        if rc != 0:
++            failures.append(f"{c['name']}: expected success, tool exited {rc}: {c['toml']!r}")
++            continue
++        try:
++            got = json.loads(out)
++        except json.JSONDecodeError as e:
++            failures.append(f"{c['name']}: invalid JSON output ({e}): {out!r}")
++            continue
++        if not _equal(c["want"], got):
++            failures.append(f"{c['name']}: mismatch for {c['toml']!r}\n  want={json.dumps(c['want'], sort_keys=True)}\n  got ={out.strip()}")
++    assert not failures, "\n".join(failures)
++
++
++def test_integers():
++    _check_bucket("Integers")
++
++
++def test_floats():
++    _check_bucket("Floats")
++
++
++def test_strings():
++    _check_bucket("Strings")
++
++
++def test_multiline_strings():
++    _check_bucket("MultilineStrings")
++
++
++def test_bools_and_basics():
++    _check_bucket("BoolsAndBasics")
++
++
++def test_datetimes():
++    _check_bucket("Datetimes")
++
++
++def test_arrays():
++    _check_bucket("Arrays")
++
++
++def test_inline_tables():
++    _check_bucket("InlineTables")
++
++
++def test_tables_and_dotted():
++    _check_bucket("TablesAndDotted")
++
++
++def test_array_of_tables():
++    _check_bucket("ArrayOfTables")
++
++
++def test_quirks():
++    _check_bucket("Quirks")
++
++
++def test_reject_invalid():
++    _check_bucket("RejectInvalid")

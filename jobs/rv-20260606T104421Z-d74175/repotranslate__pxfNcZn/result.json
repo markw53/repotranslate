@@ -1,0 +1,115 @@
+{
+    "id": "1523b08d-6eeb-4d75-9527-4de5f157a828",
+    "task_name": "sycamore/sycamore__python_to_go_tomli",
+    "trial_name": "repotranslate__pxfNcZn",
+    "trial_uri": "file:///home/mwork/projects/micro1/repotranslate/jobs/rv-20260606T104421Z-d74175/repotranslate__pxfNcZn",
+    "task_id": {
+        "path": "/home/mwork/projects/micro1/repotranslate"
+    },
+    "source": null,
+    "task_checksum": "4bb8276b9d13889ac91115c1bc81517909c0f0d2187ade31e261fd2408b6ba64",
+    "config": {
+        "task": {
+            "path": "/home/mwork/projects/micro1/repotranslate",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "repotranslate__pxfNcZn",
+        "trials_dir": "/home/mwork/projects/micro1/repotranslate/jobs/rv-20260606T104421Z-d74175",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "opencode",
+            "import_path": null,
+            "model_name": "anthropic/claude-opus-4.7",
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {
+                "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "suppress_override_warnings": false,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {
+                "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}",
+                "REWARDKIT_JUDGE": "${REWARDKIT_JUDGE}"
+            },
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "3b81c01f-b0d0-4e14-81d5-3daad739f283"
+    },
+    "agent_info": {
+        "name": "opencode",
+        "version": "1.16.2",
+        "model_info": {
+            "name": "claude-opus-4.7",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "fail_to_pass": 12,
+            "pass_to_pass": 0,
+            "score": 0.0,
+            "resolved": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-06-06T10:44:23.480502Z",
+    "finished_at": "2026-06-06T10:45:16.595563Z",
+    "environment_setup": {
+        "started_at": "2026-06-06T10:44:23.497150Z",
+        "finished_at": "2026-06-06T10:44:27.100671Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-06-06T10:44:27.100727Z",
+        "finished_at": "2026-06-06T10:45:02.600443Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-06-06T10:45:02.600600Z",
+        "finished_at": "2026-06-06T10:45:04.401365Z"
+    },
+    "verifier": {
+        "started_at": "2026-06-06T10:45:04.658661Z",
+        "finished_at": "2026-06-06T10:45:05.571836Z"
+    },
+    "step_results": null
+}

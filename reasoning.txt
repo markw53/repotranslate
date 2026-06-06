@@ -1,0 +1,54 @@
+Why this task is relevant
+
+tomli is the de-facto reference TOML parser for Python: it is pure-Python, fully
+TOML v1.0.0 compliant, and its code was adopted into the CPython standard library
+as `tomllib` (PEP 680). Porting it to Go is a realistic, self-contained
+repository-translation problem. The whole library is translated here, not a
+slice of it: the parser, the number/date/time regex layer, the value and error
+types, and the public entry point.
+
+A Go port is genuinely useful. The Go standard library has no TOML parser, so
+real projects reach for third-party packages; re-deriving a faithful parser from
+the canonical Python reference is the kind of migration a developer actually
+performs. TOML also has an unusually large surface of small, well-specified
+behaviors, which makes "did the port preserve observable behavior" a meaningful
+and gradeable question.
+
+What makes it a good agent evaluation
+
+Functional equivalence is checked behaviorally: the translated CLI is fed a
+large battery of TOML documents and must emit the same parsed structure (encoded
+as the standard cross-implementation "tagged JSON") as Python tomli 2.4.1, and
+must reject exactly the documents tomli rejects. The golden translation was
+validated against tomli 2.4.1 over thousands of generated documents with zero
+mismatches, so the hidden suite reflects real parser behavior rather than one
+implementation's quirks.
+
+Migration challenges that separate a careful port from a naive one
+
+- Indexing semantics: tomli indexes the document by Unicode code point and
+  tracks integer positions. A Go port that indexes UTF-8 bytes will mis-handle
+  any non-ASCII content and any position arithmetic; the faithful approach
+  operates on runes.
+- Arbitrary-precision integers: TOML/tomli integers are not bounded to 64 bits.
+  A port using int64 silently overflows on large values; matching Python
+  requires big-integer handling.
+- Numbers: base prefixes, digit separators, and the regex that greedily decides
+  integer-vs-float must match the original, including the special-float tokens.
+- Floats: cross-language float formatting never matches textually, so the
+  contract compares floats numerically; the porter must understand that
+  rendering and equivalence are different things.
+- Date/time: offsets (`Z` vs `±HH:MM`), fractional-second normalization, local
+  vs offset vs date-only vs time-only types, and rejecting impossible calendar
+  dates (leap-year aware).
+- Strings: the multiline leading-newline trim, the line-ending backslash that
+  swallows whitespace across lines, and the full escape set including `\e`,
+  `\xHH`, `\uXXXX`, `\UXXXXXXXX` with Unicode-scalar validation.
+- The table/key model: dotted keys, `[table]` and `[[array of table]]`
+  semantics, inline-table immutability, and the family of redefinition rules
+  that determine which documents are invalid. This bookkeeping (tomli's "Flags"
+  and nested-dict structures) is where most subtle behavioral divergences hide.
+
+These are exactly the places where a model that pattern-matches "write a TOML
+parser in Go" tends to diverge from the source library's actual behavior, while
+a careful translation that follows the source reproduces it.

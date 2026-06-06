@@ -1,0 +1,80 @@
+{
+    "schema_version": 1,
+    "created_at": "2026-06-06T11:04:34.617673Z",
+    "harbor": {
+        "version": "0.7.1",
+        "is_editable": false
+    },
+    "invocation": [
+        "/home/mwork/.local/bin/harbor",
+        "run",
+        "-p",
+        "/home/mwork/projects/micro1/repotranslate",
+        "-e",
+        "docker",
+        "-a",
+        "oracle",
+        "--job-name",
+        "rv-20260606T110433Z-8a9a82",
+        "-o",
+        "/home/mwork/projects/micro1/repotranslate/jobs",
+        "--yes",
+        "--ae",
+        "OPENROUTER_API_KEY=${OPENROUTER_API_KEY}",
+        "--ve",
+        "OPENROUTER_API_KEY=${OPENROUTER_API_KEY}",
+        "--ve",
+        "REWARDKIT_JUDGE=${REWARDKIT_JUDGE}"
+    ],
+    "n_concurrent_trials": 4,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "RewardFileEmptyError",
+            "RewardFileNotFoundError",
+            "VerifierOutputParseError",
+            "VerifierTimeoutError",
+            "AgentTimeoutError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "task": {
+                "name": "repotranslate",
+                "type": "local",
+                "digest": "sha256:952ed5d0d92c046692323c1aba5ab67a52ddfae757ba59830ff1744bb49ea926",
+                "path": "/home/mwork/projects/micro1/repotranslate"
+            },
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "oracle",
+                "skills": [],
+                "kwargs": {},
+                "env": {
+                    "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "suppress_override_warnings": false,
+                "extra_docker_compose": [],
+                "env": {},
+                "kwargs": {}
+            },
+            "verifier": {
+                "env": {
+                    "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}",
+                    "REWARDKIT_JUDGE": "${REWARDKIT_JUDGE}"
+                },
+                "disable": false
+            }
+        }
+    ]
+}

@@ -1,0 +1,52 @@
+{
+  "tests": [
+    {
+      "name": "test_tomli_realm_h7f3c1.py::test_integers",
+      "status": "FAILED"
+    },
+    {
+      "name": "test_tomli_realm_h7f3c1.py::test_floats",
+      "status": "FAILED"
+    },
+    {
+      "name": "test_tomli_realm_h7f3c1.py::test_strings",
+      "status": "FAILED"
+    },
+    {
+      "name": "test_tomli_realm_h7f3c1.py::test_multiline_strings",
+      "status": "FAILED"
+    },
+    {
+      "name": "test_tomli_realm_h7f3c1.py::test_bools_and_basics",
+      "status": "FAILED"
+    },
+    {
+      "name": "test_tomli_realm_h7f3c1.py::test_datetimes",
+      "status": "FAILED"
+    },
+    {
+      "name": "test_tomli_realm_h7f3c1.py::test_arrays",
+      "status": "FAILED"
+    },
+    {
+      "name": "test_tomli_realm_h7f3c1.py::test_inline_tables",
+      "status": "FAILED"
+    },
+    {
+      "name": "test_tomli_realm_h7f3c1.py::test_tables_and_dotted",
+      "status": "FAILED"
+    },
+    {
+      "name": "test_tomli_realm_h7f3c1.py::test_array_of_tables",
+      "status": "FAILED"
+    },
+    {
+      "name": "test_tomli_realm_h7f3c1.py::test_quirks",
+      "status": "FAILED"
+    },
+    {
+      "name": "test_tomli_realm_h7f3c1.py::test_reject_invalid",
+      "status": "FAILED"
+    }
+  ]
+}

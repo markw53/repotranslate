@@ -1,22 +1,22 @@
 schema_version = "1.1"
 
 [task]
-name = "sycamore/repotranslate"
-description = ""
-authors = []
-keywords = []
+name = "sycamore/sycamore__python_to_go_tomli"
+description = "Translate the tomli TOML parser (a complete TOML v1.0.0 parser) from Python into an idiomatic, stdlib-only Go library plus a CLI, preserving observable parsing behavior."
+authors = [{ name = "Mark Workman", email = "mw476@expert.micro1.ai" }]
+keywords = ["repotranslate", "repository-translation", "python", "go", "toml", "parser"]
 
 [metadata]
 source = "m1-rl-envs"
 environment_id = "sycamore"
-instance_id = "repotranslate"
+instance_id = "sycamore__python_to_go_tomli"
 pipeline = "repotranslate"
 task_type = "repository_translation"
-language_pair = ""
-direction = ""
-difficulty_band = ""
-target_language = ""
-target_crate = ""
+language_pair = "python-to-go"
+direction = "Python to Go"
+difficulty_band = "hard"
+target_language = "go"
+target_crate = "tomltool"
 
 [verifier]
 timeout_sec = 1800.0
@@ -25,9 +25,11 @@ timeout_sec = 1800.0
 
 [agent]
 timeout_sec = 3600.0
+user = "user"
 
 [environment]
 build_timeout_sec = 1800.0
+os = "linux"
 cpus = 2
 memory_mb = 4096
 storage_mb = 20480

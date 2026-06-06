@@ -1,63 +1,66 @@
-# === BEGIN realm base (do not edit) ===
-FROM --platform=linux/amd64 node:24-bookworm-slim
+# Go toolchain (build + run the agent's translation and the native Go behavioral
+# suite) plus python3 (only to run the verifier's log parser / scorer; the tests
+# themselves are Go). The tomli source is vendored under source_code/ and copied
+# to /source, so the image builds hermetically with no clone at build time.
+FROM golang:1.23-bookworm
 
-ENV DEBIAN_FRONTEND=noninteractive \
-    LC_ALL=C.UTF-8 \
-    LANG=C.UTF-8 \
-    PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+ENV DEBIAN_FRONTEND=noninteractive
+ENV NVM_SYMLINK_CURRENT=true
+ENV PATH="/root/.nvm/current/bin:/home/user/.nvm/current/bin:${PATH}"
 
-# Core tooling present in every task image. Node.js comes from the base image.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends \
-        ca-certificates curl wget \
-        git patch \
-        ripgrep fd-find jq less file unzip \
-        vim sudo procps \
- && rm -rf /var/lib/apt/lists/* \
- && ln -sf /usr/bin/fdfind /usr/local/bin/fd
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        git \
+        jq \
+        patch \
+        pkg-config \
+        python3 \
+        python3-pytest \
+    && rm -rf /var/lib/apt/lists/*
 
-# Python (default language, uv-managed; uv also drives dependency installs).
-ENV UV_PYTHON_INSTALL_DIR=/opt/python
-RUN curl -LsSf https://astral.sh/uv/0.11.13/install.sh | UV_INSTALL_DIR=/usr/local/bin sh \
- && uv python install 3.13 \
- && ln -sf "$(uv python find 3.13)" /usr/local/bin/python3 \
- && ln -sf /usr/local/bin/python3 /usr/local/bin/python
+# --- source repository (vendored) ---------------------------------------
+COPY source_code/ /source/
 
-RUN mkdir -p /app
-# === END realm base ===
+# --- MANDATORY: Sycamore zero-test policy + strip non-portable extras ----
+RUN rm -rf /source/.git /source/.github /source/tests /source/test \
+        /source/benchmark /source/docs /source/.cache /source/build /source/dist \
+    && find /source -name "__pycache__" -type d -prune -exec rm -rf {} + \
+    && find /source -name "*.pyc" -delete
 
-# === optional language toolchains — uncomment what your task needs ===
-# Python is already installed above; Node.js ships in the base image.
+# --- runtime user (uid 1000, named `user`) ------------------------------
+RUN if ! id -u user >/dev/null 2>&1; then \
+        existing_user="$(getent passwd 1000 | cut -d: -f1)"; \
+        if [ -n "$existing_user" ]; then \
+            usermod -l user "$existing_user"; \
+            existing_group="$(getent group 1000 | cut -d: -f1)"; \
+            if [ -n "$existing_group" ]; then groupmod -n user "$existing_group"; fi; \
+        else \
+            useradd -m -u 1000 -s /bin/bash user; \
+        fi; \
+    fi \
+    && mkdir -p /target /logs/verifier /logs/artifacts \
+    && chmod -R a+rX /source \
+    && chown -R user:user /source /target /logs \
+    && chmod -R a+rwX /source /target /logs
 
-# --- C / C++ (GCC toolchain) ---
-# RUN apt-get update \
-#  && apt-get install -y --no-install-recommends \
-#         build-essential gcc g++ make pkg-config \
-#  && rm -rf /var/lib/apt/lists/*
+# --- Harbor agent-runtime entrypoint shim -------------------------------
+RUN printf '%s\n' \
+        '#!/bin/sh' \
+        'for candidate in "$HOME"/.nvm/current/bin/opencode "$HOME"/.nvm/versions/node/*/bin/opencode /root/.nvm/current/bin/opencode /root/.nvm/versions/node/*/bin/opencode /home/user/.nvm/current/bin/opencode /home/user/.nvm/versions/node/*/bin/opencode; do' \
+        '    if [ -x "$candidate" ]; then exec "$candidate" "$@"; fi' \
+        'done' \
+        'echo "opencode executable not found after Harbor agent setup" >&2' \
+        'exit 127' \
+    > /usr/local/bin/opencode \
+    && chmod +x /usr/local/bin/opencode
 
-# --- Go ---
-# COPY --from=golang:1.26-bookworm /usr/local/go /usr/local/go
-# ENV PATH=/usr/local/go/bin:${PATH}
+# --- target workspace: empty, initialized as a git repo (for patch apply) -
+USER user
+WORKDIR /target
+RUN git init /target \
+    && git config --global safe.directory "*" \
+    && git config --global init.defaultBranch main
 
-# --- Rust ---
-# ENV CARGO_HOME=/usr/local/cargo \
-#     RUSTUP_HOME=/usr/local/rustup \
-#     PATH=/usr/local/cargo/bin:${PATH}
-# RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
-#       | sh -s -- -y --default-toolchain 1.95.0 --profile minimal
-
-# --- C# / .NET SDK ---
-# RUN apt-get update \
-#  && apt-get install -y --no-install-recommends libicu72 \
-#  && rm -rf /var/lib/apt/lists/*
-# ENV DOTNET_ROOT=/usr/local/dotnet \
-#     PATH=/usr/local/dotnet:${PATH} \
-#     DOTNET_CLI_TELEMETRY_OPTOUT=true \
-#     DOTNET_NOLOGO=true
-# RUN curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- \
-#       --channel 8.0 --install-dir /usr/local/dotnet
-
-# === task dependencies (edit me) ===
-# Install anything the repo + your verifier need (no network at verify time),
-# e.g. `uv sync --all-extras --all-groups`, `uv tool install pytest`.
+USER root

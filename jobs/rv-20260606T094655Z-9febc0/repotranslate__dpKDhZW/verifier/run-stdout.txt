@@ -1,0 +1,199 @@
+============================= test session starts ==============================
+collecting ... collected 12 items
+
+test_tomli_realm_h7f3c1.py::test_integers FAILED                         [  8%]
+test_tomli_realm_h7f3c1.py::test_floats FAILED                           [ 16%]
+test_tomli_realm_h7f3c1.py::test_strings FAILED                          [ 25%]
+test_tomli_realm_h7f3c1.py::test_multiline_strings FAILED                [ 33%]
+test_tomli_realm_h7f3c1.py::test_bools_and_basics FAILED                 [ 41%]
+test_tomli_realm_h7f3c1.py::test_datetimes FAILED                        [ 50%]
+test_tomli_realm_h7f3c1.py::test_arrays FAILED                           [ 58%]
+test_tomli_realm_h7f3c1.py::test_inline_tables FAILED                    [ 66%]
+test_tomli_realm_h7f3c1.py::test_tables_and_dotted FAILED                [ 75%]
+test_tomli_realm_h7f3c1.py::test_array_of_tables FAILED                  [ 83%]
+test_tomli_realm_h7f3c1.py::test_quirks FAILED                           [ 91%]
+test_tomli_realm_h7f3c1.py::test_reject_invalid FAILED                   [100%]
+
+=================================== FAILURES ===================================
+________________________________ test_integers _________________________________
+test_tomli_realm_h7f3c1.py:83: in test_integers
+    _check_bucket("Integers")
+test_tomli_realm_h7f3c1.py:64: in _check_bucket
+    rc, out = _run(c["toml"])
+test_tomli_realm_h7f3c1.py:21: in _run
+    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
+/usr/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/lib/python3.11/subprocess.py:1024: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.11/subprocess.py:1901: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/target/tomltool'
+_________________________________ test_floats __________________________________
+test_tomli_realm_h7f3c1.py:87: in test_floats
+    _check_bucket("Floats")
+test_tomli_realm_h7f3c1.py:64: in _check_bucket
+    rc, out = _run(c["toml"])
+test_tomli_realm_h7f3c1.py:21: in _run
+    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
+/usr/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/lib/python3.11/subprocess.py:1024: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.11/subprocess.py:1901: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/target/tomltool'
+_________________________________ test_strings _________________________________
+test_tomli_realm_h7f3c1.py:91: in test_strings
+    _check_bucket("Strings")
+test_tomli_realm_h7f3c1.py:64: in _check_bucket
+    rc, out = _run(c["toml"])
+test_tomli_realm_h7f3c1.py:21: in _run
+    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
+/usr/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/lib/python3.11/subprocess.py:1024: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.11/subprocess.py:1901: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/target/tomltool'
+____________________________ test_multiline_strings ____________________________
+test_tomli_realm_h7f3c1.py:95: in test_multiline_strings
+    _check_bucket("MultilineStrings")
+test_tomli_realm_h7f3c1.py:64: in _check_bucket
+    rc, out = _run(c["toml"])
+test_tomli_realm_h7f3c1.py:21: in _run
+    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
+/usr/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/lib/python3.11/subprocess.py:1024: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.11/subprocess.py:1901: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/target/tomltool'
+____________________________ test_bools_and_basics _____________________________
+test_tomli_realm_h7f3c1.py:99: in test_bools_and_basics
+    _check_bucket("BoolsAndBasics")
+test_tomli_realm_h7f3c1.py:64: in _check_bucket
+    rc, out = _run(c["toml"])
+test_tomli_realm_h7f3c1.py:21: in _run
+    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
+/usr/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/lib/python3.11/subprocess.py:1024: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.11/subprocess.py:1901: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/target/tomltool'
+________________________________ test_datetimes ________________________________
+test_tomli_realm_h7f3c1.py:103: in test_datetimes
+    _check_bucket("Datetimes")
+test_tomli_realm_h7f3c1.py:64: in _check_bucket
+    rc, out = _run(c["toml"])
+test_tomli_realm_h7f3c1.py:21: in _run
+    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
+/usr/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/lib/python3.11/subprocess.py:1024: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.11/subprocess.py:1901: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/target/tomltool'
+_________________________________ test_arrays __________________________________
+test_tomli_realm_h7f3c1.py:107: in test_arrays
+    _check_bucket("Arrays")
+test_tomli_realm_h7f3c1.py:64: in _check_bucket
+    rc, out = _run(c["toml"])
+test_tomli_realm_h7f3c1.py:21: in _run
+    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
+/usr/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/lib/python3.11/subprocess.py:1024: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.11/subprocess.py:1901: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/target/tomltool'
+______________________________ test_inline_tables ______________________________
+test_tomli_realm_h7f3c1.py:111: in test_inline_tables
+    _check_bucket("InlineTables")
+test_tomli_realm_h7f3c1.py:64: in _check_bucket
+    rc, out = _run(c["toml"])
+test_tomli_realm_h7f3c1.py:21: in _run
+    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
+/usr/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/lib/python3.11/subprocess.py:1024: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.11/subprocess.py:1901: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/target/tomltool'
+____________________________ test_tables_and_dotted ____________________________
+test_tomli_realm_h7f3c1.py:115: in test_tables_and_dotted
+    _check_bucket("TablesAndDotted")
+test_tomli_realm_h7f3c1.py:64: in _check_bucket
+    rc, out = _run(c["toml"])
+test_tomli_realm_h7f3c1.py:21: in _run
+    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
+/usr/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/lib/python3.11/subprocess.py:1024: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.11/subprocess.py:1901: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/target/tomltool'
+_____________________________ test_array_of_tables _____________________________
+test_tomli_realm_h7f3c1.py:119: in test_array_of_tables
+    _check_bucket("ArrayOfTables")
+test_tomli_realm_h7f3c1.py:64: in _check_bucket
+    rc, out = _run(c["toml"])
+test_tomli_realm_h7f3c1.py:21: in _run
+    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
+/usr/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/lib/python3.11/subprocess.py:1024: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.11/subprocess.py:1901: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/target/tomltool'
+_________________________________ test_quirks __________________________________
+test_tomli_realm_h7f3c1.py:123: in test_quirks
+    _check_bucket("Quirks")
+test_tomli_realm_h7f3c1.py:64: in _check_bucket
+    rc, out = _run(c["toml"])
+test_tomli_realm_h7f3c1.py:21: in _run
+    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
+/usr/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/lib/python3.11/subprocess.py:1024: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.11/subprocess.py:1901: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/target/tomltool'
+_____________________________ test_reject_invalid ______________________________
+test_tomli_realm_h7f3c1.py:127: in test_reject_invalid
+    _check_bucket("RejectInvalid")
+test_tomli_realm_h7f3c1.py:64: in _check_bucket
+    rc, out = _run(c["toml"])
+test_tomli_realm_h7f3c1.py:21: in _run
+    p = subprocess.run([BIN, "-"], input=doc, capture_output=True, text=True)
+/usr/lib/python3.11/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/usr/lib/python3.11/subprocess.py:1024: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/usr/lib/python3.11/subprocess.py:1901: in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+E   FileNotFoundError: [Errno 2] No such file or directory: '/target/tomltool'
+=========================== short test summary info ============================
+FAILED test_tomli_realm_h7f3c1.py::test_integers - FileNotFoundError: [Errno ...
+FAILED test_tomli_realm_h7f3c1.py::test_floats - FileNotFoundError: [Errno 2]...
+FAILED test_tomli_realm_h7f3c1.py::test_strings - FileNotFoundError: [Errno 2...
+FAILED test_tomli_realm_h7f3c1.py::test_multiline_strings - FileNotFoundError...
+FAILED test_tomli_realm_h7f3c1.py::test_bools_and_basics - FileNotFoundError:...
+FAILED test_tomli_realm_h7f3c1.py::test_datetimes - FileNotFoundError: [Errno...
+FAILED test_tomli_realm_h7f3c1.py::test_arrays - FileNotFoundError: [Errno 2]...
+FAILED test_tomli_realm_h7f3c1.py::test_inline_tables - FileNotFoundError: [E...
+FAILED test_tomli_realm_h7f3c1.py::test_tables_and_dotted - FileNotFoundError...
+FAILED test_tomli_realm_h7f3c1.py::test_array_of_tables - FileNotFoundError: ...
+FAILED test_tomli_realm_h7f3c1.py::test_quirks - FileNotFoundError: [Errno 2]...
+FAILED test_tomli_realm_h7f3c1.py::test_reject_invalid - FileNotFoundError: [...
+============================== 12 failed in 0.30s ==============================

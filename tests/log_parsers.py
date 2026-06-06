@@ -1,6 +1,6 @@
 """Test-log parsers for programmatic-oracle environments.
 
-Single source of truth for the parser library used by bughunt / repotranslate
+Single source of truth for the parser library used by sequoia / sycamore
 verifiers. Ported from SWE-rebench-V2.
 
 Each parser takes a single ``str`` (the combined stdout+stderr of the test
@@ -309,9 +309,7 @@ def parse_log_cpp(log: str) -> dict[str, str]:
         m = _CTEST_LINE.match(line)
         if not m:
             continue
-        out[m.group("name")] = _CTEST_STATUS.get(
-            m.group("status"), TestStatus.FAILED.value
-        )
+        out[m.group("name")] = _CTEST_STATUS.get(m.group("status"), TestStatus.FAILED.value)
     return out
 
 
@@ -387,7 +385,9 @@ _JUNIT_TESTCASE_BLOCK = re.compile(
     r"<testcase(?P<attrs>[^/>]*?)(?:/>|>(?P<body>.*?)</testcase>)",
     re.DOTALL,
 )
-_JUNIT_ATTR_NAME = re.compile(r'\bname\s*=\s*(?:"(?P<v>[^"]*)"|\'(?P<v2>[^\']*)\')')
+_JUNIT_ATTR_NAME = re.compile(
+    r'\bname\s*=\s*(?:"(?P<v>[^"]*)"|\'(?P<v2>[^\']*)\')'
+)
 _JUNIT_ATTR_CLASS = re.compile(
     r'\bclassname\s*=\s*(?:"(?P<v>[^"]*)"|\'(?P<v2>[^\']*)\')'
 )
@@ -503,7 +503,9 @@ _CSHARP_DOTNET = re.compile(
     r"(?:\s+\[[^\]]*\])?"
 )
 # xunit console: "    [PASS] TestClass.Method" / "    [FAIL] ..."
-_CSHARP_XUNIT = re.compile(r"^\s*\[(?P<status>PASS|FAIL|SKIP)\]\s+(?P<name>\S+)")
+_CSHARP_XUNIT = re.compile(
+    r"^\s*\[(?P<status>PASS|FAIL|SKIP)\]\s+(?P<name>\S+)"
+)
 _CSHARP_DOTNET_STATUS = {
     "Passed": TestStatus.PASSED.value,
     "Failed": TestStatus.FAILED.value,
@@ -547,7 +549,9 @@ def parse_log_csharp(log: str) -> dict[str, str]:
 #   + mvn test -Dtest=Foo#bar
 #   ...
 #   [INFO] BUILD SUCCESS
-_MAVEN_INVOCATION = re.compile(r"mvn\b[^\n]*-Dtest=(?P<selector>[A-Za-z0-9_$.#,*+-]+)")
+_MAVEN_INVOCATION = re.compile(
+    r"mvn\b[^\n]*-Dtest=(?P<selector>[A-Za-z0-9_$.#,*+-]+)"
+)
 _MAVEN_BUILD = re.compile(r"^\[INFO\]\s+BUILD\s+(?P<status>SUCCESS|FAILURE)\b")
 
 

@@ -1,0 +1,8 @@
+==> removing commit-less .git in /target (would break go-build VCS stamping)
+==> applying test_patch.diff with -p1 (first path: tests/cases.json, target basename: target)
+==> build: cd /target && go build -o /target/tomltool ./cmd/tomltool
+==> test: export TOMLTOOL_BIN=/target/tomltool && cd /target/tests && python3 -m pytest test_tomli_realm_h7f3c1.py -v --tb=short --no-header -rA --color=no -p no:cacheprovider
+Required tests: 12
+Passed tests: 12
+Required tests that passed: 12
+RESULT: PASSED

@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+collecting ... collected 12 items
+
+test_tomli_realm_h7f3c1.py::test_integers PASSED                         [  8%]
+test_tomli_realm_h7f3c1.py::test_floats PASSED                           [ 16%]
+test_tomli_realm_h7f3c1.py::test_strings PASSED                          [ 25%]
+test_tomli_realm_h7f3c1.py::test_multiline_strings PASSED                [ 33%]
+test_tomli_realm_h7f3c1.py::test_bools_and_basics PASSED                 [ 41%]
+test_tomli_realm_h7f3c1.py::test_datetimes PASSED                        [ 50%]
+test_tomli_realm_h7f3c1.py::test_arrays PASSED                           [ 58%]
+test_tomli_realm_h7f3c1.py::test_inline_tables PASSED                    [ 66%]
+test_tomli_realm_h7f3c1.py::test_tables_and_dotted PASSED                [ 75%]
+test_tomli_realm_h7f3c1.py::test_array_of_tables PASSED                  [ 83%]
+test_tomli_realm_h7f3c1.py::test_quirks PASSED                           [ 91%]
+test_tomli_realm_h7f3c1.py::test_reject_invalid PASSED                   [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_tomli_realm_h7f3c1.py::test_integers
+PASSED test_tomli_realm_h7f3c1.py::test_floats
+PASSED test_tomli_realm_h7f3c1.py::test_strings
+PASSED test_tomli_realm_h7f3c1.py::test_multiline_strings
+PASSED test_tomli_realm_h7f3c1.py::test_bools_and_basics
+PASSED test_tomli_realm_h7f3c1.py::test_datetimes
+PASSED test_tomli_realm_h7f3c1.py::test_arrays
+PASSED test_tomli_realm_h7f3c1.py::test_inline_tables
+PASSED test_tomli_realm_h7f3c1.py::test_tables_and_dotted
+PASSED test_tomli_realm_h7f3c1.py::test_array_of_tables
+PASSED test_tomli_realm_h7f3c1.py::test_quirks
+PASSED test_tomli_realm_h7f3c1.py::test_reject_invalid
+============================== 12 passed in 0.19s ==============================

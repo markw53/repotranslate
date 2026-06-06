@@ -1,23 +1,38 @@
 {
-  "instance_id": "repotranslate",
+  "instance_id": "sycamore__python_to_go_tomli",
   "pipeline": "repotranslate",
   "task_type": "repository_translation",
   "repo": {
     "repo_dir": "/source"
   },
   "target": {
-    "language": "",
-    "crate_name": "",
+    "language": "go",
+    "crate_name": "tomltool",
+    "module_name": "tomltool",
     "repo_dir": "/target"
   },
-  "language_pair": "",
-  "direction": "",
-  "difficulty_band": "",
-  "title": "",
-  "build_cmd": "",
-  "test_cmd": "",
-  "log_parser": "parse_log_cargo",
-  "fail_to_pass": [],
+  "language_pair": "python-to-go",
+  "direction": "Python to Go",
+  "difficulty_band": "hard",
+  "title": "Translate the tomli TOML parser from Python to Go",
+  "build_cmd": "cd /target && go build -o /target/tomltool ./cmd/tomltool",
+  "test_cmd": "export TOMLTOOL_BIN=/target/tomltool && cd /target/tests && python3 -m pytest test_tomli_realm_h7f3c1.py -v --tb=short --no-header -rA --color=no -p no:cacheprovider",
+  "log_parser": "parse_log_pytest",
+  "expected_test_count": 12,
+  "fail_to_pass": [
+    "test_tomli_realm_h7f3c1.py::test_integers",
+    "test_tomli_realm_h7f3c1.py::test_floats",
+    "test_tomli_realm_h7f3c1.py::test_strings",
+    "test_tomli_realm_h7f3c1.py::test_multiline_strings",
+    "test_tomli_realm_h7f3c1.py::test_bools_and_basics",
+    "test_tomli_realm_h7f3c1.py::test_datetimes",
+    "test_tomli_realm_h7f3c1.py::test_arrays",
+    "test_tomli_realm_h7f3c1.py::test_inline_tables",
+    "test_tomli_realm_h7f3c1.py::test_tables_and_dotted",
+    "test_tomli_realm_h7f3c1.py::test_array_of_tables",
+    "test_tomli_realm_h7f3c1.py::test_quirks",
+    "test_tomli_realm_h7f3c1.py::test_reject_invalid"
+  ],
   "pass_to_pass": [],
   "golden_repo": "golden_repo"
 }

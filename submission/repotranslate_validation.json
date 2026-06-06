@@ -1,0 +1,28 @@
+{
+  "realm": "repotranslate",
+  "instance": "repotranslate",
+  "overall": "pass",
+  "lint": [],
+  "rubrics": [
+    {
+      "name": "verifiable",
+      "outcome": "pass",
+      "explanation": "The task defines a clear output format (tagged JSON) and specific behaviors (exit codes, stdin/file input) that can be programmatically checked against the provided Python reference implementation."
+    },
+    {
+      "name": "well_specified",
+      "outcome": "pass",
+      "explanation": "The instruction details the required project layout, build command, CLI behavior, and a precise tagged JSON output format, including edge cases for various data types."
+    },
+    {
+      "name": "solvable",
+      "outcome": "pass",
+      "explanation": "A Go expert could translate the Python TOML parser, using only the standard library, within a few hours, as the source code is provided as the authoritative specification."
+    },
+    {
+      "name": "outcome_verified",
+      "outcome": "pass",
+      "explanation": "The task explicitly states that the exact error message and byte/line are not checked, and focuses on the final parsed output and exit status, allowing flexibility in implementation."
+    }
+  ]
+}
