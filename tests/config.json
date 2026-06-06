@@ -1,0 +1,23 @@
+{
+  "instance_id": "repotranslate",
+  "pipeline": "repotranslate",
+  "task_type": "repository_translation",
+  "repo": {
+    "repo_dir": "/source"
+  },
+  "target": {
+    "language": "",
+    "crate_name": "",
+    "repo_dir": "/target"
+  },
+  "language_pair": "",
+  "direction": "",
+  "difficulty_band": "",
+  "title": "",
+  "build_cmd": "",
+  "test_cmd": "",
+  "log_parser": "parse_log_cargo",
+  "fail_to_pass": [],
+  "pass_to_pass": [],
+  "golden_repo": "golden_repo"
+}

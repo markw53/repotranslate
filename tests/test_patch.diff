@@ -1,0 +1,2 @@
+# Hidden tests applied at grade time. Create them with `--- /dev/null` headers;
+# names must match config.json FAIL_TO_PASS / PASS_TO_PASS. Replace this.
